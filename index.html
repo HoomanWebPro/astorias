@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>آستوریاس، نت به نت</title>
+<meta name="claude:search" content="راهنمای تعاملی انگشت‌گذاری آستوریاس (لیندا) اثر آلبنیز برای گیتار کلاسیک، میزان ۱ تا ۲۱. هر نت روی دستهٔ گیتار نمایش داده و پخش می‌شود. Asturias Leyenda guitar tab trainer.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f2;--card:#fff;--ink:#1d2a24;--line:#cfd6d0;--acc:#8a2f3b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121a16;--card:#1b2621;--ink:#e8ede9;--line:#34453c;--acc:#e58a92;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121a16;--card:#1b2621;--ink:#e8ede9;--line:#34453c;--acc:#e58a92;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 Vazirmatn,Tahoma,sans-serif}
+main{max-width:720px;margin:auto;padding:14px}h1{margin:0;font-size:26px;color:var(--acc)}h2{font-size:18px;margin:24px 0 6px}
+.ltr{direction:ltr}.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:6px}
+#neck svg{display:block;width:100%;min-width:560px}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 12px}
+button.main{background:var(--acc);color:var(--bg);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+#say{font-size:17px;font-weight:700;min-height:62px}
+table{border-collapse:collapse;direction:ltr;font-size:14px;width:100%}td{text-align:center;min-width:28px;padding:0 2px;cursor:pointer}
+td i{font-style:normal;font-size:10px;opacity:.7}.on{background:var(--acc);color:var(--bg)}
+</style></head><body><main>
+<h1>آستوریاس، نت به نت</h1>
+<div>آلبنیز، میزان ۱ تا ۲۱. فقط ۱۰ الگو است، نه ۲۱ میزان جدا.</div>
+<div class="row"><select id="bar" aria-label="میزان"></select>
+<button class="main" id="play">پخش</button><button id="prev">نت قبل</button><button id="next">نت بعد</button></div>
+<div class="row"><label>سرعت <input type="range" id="bpm" min="20" max="120" value="35"> <b id="bv">35</b></label>
+<label><input type="checkbox" id="loop" checked> تکرار همین میزان</label>
+<button id="flip">برعکس کردن تارها</button></div>
+<div id="say" aria-live="polite"></div>
+<div class="scroll ltr" id="neck"></div>
+<div id="tip"></div>
+<h2>جدول همین میزان</h2>
+<div class="scroll"><table id="tab"></table></div>
+<small>در هر خانه: عدد بزرگ = شمارهٔ فرت، عدد کوچک = انگشت دست چپ. ردیف آخر دست راست است.</small>
+<h2>قبل از شروع</h2>
+<ul>
+<li>دست چپ: ۱ اشاره، ۲ میانی، ۳ حلقه، ۴ کوچک. عدد ۰ یعنی تار باز (بدون گرفتن).</li>
+<li>دست راست: p شست، i اشاره، m میانی.</li>
+<li>تار ۱ نازک‌ترین و تار ۶ کلفت‌ترین است. سر دسته در چپ شکل است و تار کلفت بالاست، مثل دید خودتان به گیتار.</li>
+<li>نوک انگشت را درست پشت سیم فلزی فرت (کمی به طرف سر دسته) بگذارید.</li>
+</ul>
+<h2>برنامهٔ تمرین</h2>
+<ol>
+<li>با «نت بعد» هر نت را پیدا کنید و خودتان بزنید.</li>
+<li>میزان ۱ را روی سرعت ۳۵ تکرار کنید تا سه بار پشت سر هم بی‌غلط شود.</li>
+<li>بعد ۵ واحد سریع‌تر کنید و سراغ الگوی بعدی بروید: ۱، ۴، ۸، ۹، ۱۱، ۱۲، ۱۵، ۱۶، ۱۷، ۲۰.</li>
+<li>نت‌های شست (ملودی) را کمی بلندتر از تار باز سی بزنید.</li>
+</ol>
+</main><script>
+// s:fret:finger
+const P={
+A:["5:7:1 4:9:3 4:10:4 4:7:1 4:9:3 5:10:4","انگشت ۱ را خوابیده روی فرت ۷ تارهای ۵ و ۴ بگذارید (بارهٔ کوچک)."],
+B:["4:7:1 5:9:3 5:10:4 4:7:1 5:9:3 5:10:4","دست در پوزیسیون ۷ می‌ماند."],
+C:["4:7:1 5:9:3 5:10:4 5:7:1 6:10:4 6:8:2","ملودی پایین می‌آید. دست همان فرت ۷ است."],
+D:["6:7:1 4:9:3 4:10:4 4:7:1 4:9:4 5:9:3","نت آخر: انگشت ۴ تار ۴ و انگشت ۳ تار ۵، هر دو فرت ۹."],
+E:["6:7:1 5:9:3 4:7:1 4:9:3 4:10:4 4:12:4","انگشت ۴ از فرت ۱۰ به ۱۲ سُر می‌خورد."],
+F:["4:9:1 4:10:2 4:7:1 4:9:3 5:10:4 5:9:3","از پوزیسیون ۹ به ۷ برگردید."],
+G:["6:7:1 4:7:1 4:9:3 4:10:4 4:12:4 4:9:1","انگشت ۴ سُر می‌خورد به فرت ۱۲."],
+H:["4:10:2 4:7:2 4:9:4 4:5:2 4:7:4 4:4:1","دست پله‌پله پایین می‌آید: فرت ۹، ۶، ۴."],
+I:["5:7:3 3:4:1 3:5:1 4:7:3 3:4:1 3:0:0","انگشت ۴ روی فرت ۷ تار ۱ و انگشت ۳ نزدیک آن. انگشت ۱ بین فرت ۴ و ۵ سُر می‌خورد. بم می (تار ۶ باز) را اول میزان با شست بزنید."],
+J:["4:7:3 4:4:1 4:5:1 4:7:3 4:4:1 4:5:1","انگشت ۴ بالا می‌ماند. انگشت ۱ بین فرت ۴ و ۵ جابه‌جا می‌شود. این میزان بم باز ندارد."]};
+const M="AAABAAACDDEFDDGHIIIJI",$=id=>document.getElementById(id);
+const FN=["تار باز","اشاره","میانی","حلقه","کوچک"],COL=["#666","#c0392b","#1f6fb2","#2e7d4f","#8e44ad"],OPEN=[64,59,55,50,45,40],NAME="C C# D D# E F F# G G# A A# B".split(" ");
+let bar=0,k=0,flip=false,timer=null,ac;
+const note=(a,h)=>{const[s,f,g]=a.split(":").map(Number);return{s,f,g,h}};
+function steps(b){const c=M[b],hi=b>=16,out=[];
+P[c][0].split(" ").forEach((m,j)=>{const x=[note(m,"p")];if(c=="I"&&!j)x.unshift(note("6:0:0","p"));
+out.push(x,[note("2:0:0","i")]);if(hi)out.push([note("1:7:4","m")])});return out}
+function draw(){const S=steps(bar),cur=S[k],y=s=>30+((flip?s:7-s)-1)*30,x=f=>f?70+(f-.5)*52:45;
+let g='<svg viewBox="0 0 700 225" role="img" aria-label="دستهٔ گیتار"><rect x="70" y="15" width="624" height="180" fill="#4a2c20"/>';
+for(let f=0;f<=12;f++){g+=`<path d="M${70+f*52} 15V195" stroke="${f?'#c9a85c':'#eee'}" stroke-width="${f?3:7}"/>`;if(f)g+=`<text x="${x(f)}" y="216" font-size="14" text-anchor="middle" fill="currentColor">${f}</text>`}
+[3,5,7,9].forEach(f=>g+=`<circle cx="${x(f)}" cy="105" r="6" fill="#fff" opacity=".25"/>`);
+for(let s=1;s<=6;s++)g+=`<path d="M25 ${y(s)}H694" stroke="#d8d4c8" stroke-width="${.6+s*.5}"/><text x="12" y="${y(s)+5}" font-size="13" fill="currentColor" text-anchor="middle">${s}</text>`;
+cur.forEach(n=>g+=`<circle cx="${x(n.f)}" cy="${y(n.s)}" r="14" fill="${COL[n.g]}" stroke="#fff" stroke-width="2"/><text x="${x(n.f)}" y="${y(n.s)+6}" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">${n.g}</text>`);
+$("neck").innerHTML=g+"</svg>";
+$("say").innerHTML=cur.map(n=>`<div>تار ${n.s}، ${n.f?"فرت "+n.f+"، انگشت "+n.g+" ("+FN[n.g]+")":"باز"}، با ${n.h} <small dir="ltr">${NAME[(OPEN[n.s-1]+n.f)%12]}</small></div>`).join("");
+let t="";for(let s=1;s<=6;s++){const r=flip?s:7-s;t+=`<tr><th>${r}</th>`+S.map((st,i)=>{const n=st.find(n=>n.s==r);return`<td data-i="${i}" class="${i==k?'on':''}">${n?n.f+(n.g?`<i> ${n.g}</i>`:""):"–"}</td>`}).join("")+"</tr>"}
+$("tab").innerHTML=t+"<tr><th></th>"+S.map((st,i)=>`<td data-i="${i}">${st[0].h}</td>`).join("")+"</tr>";
+$("tip").textContent=P[M[bar]][1];$("bar").value=bar}
+function sound(){ac=ac||new AudioContext();ac.resume();steps(bar)[k].forEach(n=>{const hz=440*2**((OPEN[n.s-1]+n.f-69)/12),N=Math.round(ac.sampleRate/hz),b=ac.createBuffer(1,ac.sampleRate*1.2,ac.sampleRate),d=b.getChannelData(0);
+for(let i=0;i<d.length;i++)d[i]=i<N?Math.random()*2-1:(d[i-N]+d[i-N+1])*.498;
+const src=ac.createBufferSource(),v=ac.createGain();src.buffer=b;v.gain.value=n.h=="p"?.5:.25;src.connect(v).connect(ac.destination);src.start()})}
+function move(d){k+=d;const len=steps(bar).length;
+if(k>=len){k=0;if(!$("loop").checked)bar=(bar+1)%21}if(k<0){bar=(bar+20)%21;k=steps(bar).length-1}draw()}
+function stop(){clearTimeout(timer);timer=null;$("play").textContent="پخش"}
+function tick(){sound();draw();timer=setTimeout(()=>{move(1);tick()},60000/$("bpm").value/(bar>=16?6:4))}
+$("play").onclick=()=>{if(timer)return stop();$("play").textContent="توقف";tick()};
+$("next").onclick=()=>{stop();move(1);sound()};$("prev").onclick=()=>{stop();move(-1);sound()};
+$("bar").innerHTML=[...M].map((c,i)=>`<option value="${i}">میزان ${i+1}</option>`).join("");
+$("bar").onchange=e=>{stop();bar=+e.target.value;k=0;draw()};
+$("tab").onclick=e=>{const i=e.target.closest("td")?.dataset.i;if(i!=null){stop();k=+i;draw();sound()}};
+$("bpm").oninput=e=>$("bv").textContent=e.target.value;
+$("flip").onclick=()=>{flip=!flip;draw()};
+draw();
+</script></body></html>
